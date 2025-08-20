@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>ps168.0</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<div class="login-container">
+  <h2>請輸入密碼登入</h2>
+  <input type="password" id="password-input" placeholder="請輸入密碼">
+  <button id="login-btn" class="neon-btn">登入</button>
+  <p id="login-status"></p>
+</div>
+
+<div class="app-container" style="display: none;">
+  <h2>百家樂 AI 預測系統</h2>
+
+  <div class="card" id="history-import-container">
+    <div class="card-title">匯入牌路數據與模型</div>
+    <textarea id="history-input-textarea" placeholder="請將歷史牌路結果貼到這裡，例如: B P B T B P B"></textarea>
+    <button id="btn-import-text" class="neon-btn mini">解析牌路數據</button>
+    <button id="btn-import-file" class="neon-btn mini">匯入歷史檔案</button>
+    <input type="file" id="file-input" accept=".json">
+  </div>
+
+  <div class="card">
+    <div class="card-title">備份與匯出</div>
+    <div class="export-buttons-group">
+      <button id="btn-export-history" class="neon-btn mini">匯出當前牌路</button>
+      <button id="btn-export-full" class="neon-btn mini">匯出完整學習資料</button>
+    </div>
+  </div>
+
+  <div class="card capital-control">
+    <div class="card-title">本金與結果管理</div>
+    <div class="button-group capital-buttons">
+      <button id="set-capital-5000" class="neon-btn mini">5,000</button>
+      <button id="set-capital-10000" class="neon-btn mini active">10,000</button>
+      <button id="set-capital-20000" class="neon-btn mini">20,000</button>
+      <button id="set-capital-30000" class="neon-btn mini">30,000</button>
+      <button id="set-capital-40000" class="neon-btn mini">40,000</button>
+      <button id="set-capital-50000" class="neon-btn mini">50,000</button>
+    </div>
+    <div class="button-group result-buttons">
+      <button id="btn-win" class="btn-win">贏錢</button>
+      <button id="btn-lose" class="btn-lose">輸錢</button>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-title">帳戶資訊</div>
+      <ul class="card-content">
+        <li>總本金：$<span id="current-capital">10000.00</span></li>
+        <li>下注金額：$<span id="current-stake">100.00</span></li>
+        <li>連敗次數：<span id="loss-streak">0</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">歷史記錄</div>
+      <div id="history" class="card-content">—</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">下一局 AI 預測機率</div>
+      <ul class="card-content">
+        <li>莊家 (B)：<span id="prob-B">—</span>%</li>
+        <li>閒家 (P)：<span id="prob-P">—</span>%</li>
+        <li>和局 (T)：<span id="prob-T">—</span>%</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">AI 下注建議</div>
+      <div id="suggestion" class="card-content">—</div>
+    </div>
+  </div>
+
+  <div class="road-charts">
+    <canvas id="canvas-bigRoad" width="360" height="80"></canvas>
+  </div>
+
+  <div class="button-grid">
+    <button id="btn-B" class="neon-btn">莊家</button>
+    <button id="btn-P" class="neon-btn">閒家</button>
+    <button id="btn-T" class="neon-btn">和局</button>
+    <button id="btn-undo" class="neon-btn mini">返回</button>
+    <button id="btn-reset" class="neon-btn mini">重置</button>
+  </div>
+
+  <div class="utility-buttons">
+    <button id="btn-simulate" class="neon-btn mini">隨機模擬牌路</button>
+    <button id="btn-retrain" class="neon-btn mini">重新訓練 AI</button>
+  </div>
+</div>
+<!-- partial -->
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/brain.js/2.0.0-beta.24/browser.min.js'></script><script  src="./script.js"></script>
+
+</body>
+</html>

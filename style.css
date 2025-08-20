@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root{
+  --bg:#0d1117;
+  --card:#161b22;
+  --border:#21262d;
+  --text:#c9d1d9;
+  --accent:#58a6ff;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family:'Roboto',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.login-container,.app-container{
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+  max-width:420px;
+  width:100%;
+}
+
+.app-container{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  text-align:left;
+}
+
+.login-container h2,.app-container h2{
+  color:var(--accent);
+  margin:0 0 20px;
+  font-size:1.5rem;
+  text-align:center;
+}
+
+#password-input{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border:2px solid var(--border);
+  border-radius:8px;
+  background:#0d1117;
+  color:var(--text);
+  font-size:1rem;
+}
+#password-input:focus{outline:none;border-color:var(--accent)}
+#login-btn{width:100%}
+
+#login-status{
+  margin-top:10px;
+  font-size:.9rem;
+  color:#ff6347;
+  text-align:center;
+}
+
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+.card{
+  background:#0d1117;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:15px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.card-title{
+  color:var(--accent);
+  font-weight:700;
+  margin-bottom:8px;
+  font-size:1.05rem;
+  border-bottom:1px solid var(--border);
+  padding-bottom:6px;
+}
+.card-content{list-style:none;margin:0;padding:0;line-height:1.6}
+
+#history{white-space:nowrap;overflow-x:auto;font-weight:700}
+
+.capital-control .card-title{text-align:center}
+
+.button-group{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.result-buttons{display:flex;gap:8px;margin-top:10px}
+.button-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.utility-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.utility-buttons .neon-btn{flex-grow:1}
+
+.neon-btn{
+  background:#1f2a37;
+  border:2px solid var(--accent);
+  color:#fff;
+  padding:12px 20px;
+  border-radius:8px;
+  font-size:1rem;
+  cursor:pointer;
+  font-weight:700;
+  box-shadow:0 0 5px var(--accent),0 0 10px var(--accent);
+  transition:all .25s;
+}
+.neon-btn:hover{background:var(--accent);color:#1f2a37;box-shadow:0 0 10px var(--accent),0 0 20px var(--accent)}
+.neon-btn.active{background:var(--accent);color:#1f2a37}
+.neon-btn.mini{padding:8px 12px;font-size:.9rem}
+
+.btn-win,.btn-lose{
+  flex:1 1 auto;
+  padding:12px 20px;border-radius:8px;font-weight:700;cursor:pointer;font-size:1rem;color:#fff;border:none
+}
+.btn-win{background:#28a745;border:2px solid #28a745}
+.btn-lose{background:#dc3545;border:2px solid #dc3545}
+
+.road-charts{display:flex;flex-direction:column;gap:5px}
+canvas{background:#0d1117;border:1px solid var(--border);border-radius:4px;margin:0 auto}
+
+#history-import-container{text-align:center}
+#history-import-container input[type="file"]{display:none}
+#history-import-container textarea{
+  width:100%;height:100px;background:#0d1117;border:1px solid var(--border);
+  color:var(--text);padding:8px;border-radius:4px;margin-bottom:8px;font-size:.9rem
+}
+
+.export-buttons-group{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px
+}
+
+/* RWD */
+@media (max-width:480px){
+  body{padding:10px}
+  .app-container,.login-container{padding:15px}
+  .neon-btn{padding:10px;font-size:.9rem}
+  .neon-btn.mini{padding:6px}
+}
